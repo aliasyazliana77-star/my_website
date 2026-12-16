@@ -1,0 +1,1585 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COSMOS — Your Library Companion</title>
+
+<style>
+:root{
+  --navy:#202b50;--navy2:#2e3b68;--lav:#eeeaff;--blue:#dff1ff;
+  --pink:#ffe5ef;--gold:#ffcf70;--ink:#293454;--muted:#78819d;
+  --white:#fff;--green:#dff6e9;--shadow:0 14px 35px rgba(39,48,91,.12);
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:linear-gradient(135deg,#f5f0ff,#e9f5ff 55%,#fff1f5);
+  font-family:Nunito,"Trebuchet MS",Arial,sans-serif;
+  color:var(--ink);
+  min-height:100vh
+}
+
+button,input{font:inherit}
+button{cursor:pointer;border:0}
+
+.app{max-width:1160px;margin:0 auto;padding:24px}
+
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:16px;margin-bottom:20px
+}
+
+.brand{
+  display:flex;align-items:center;gap:11px;
+  font-weight:1000;letter-spacing:2px;font-size:1.35rem;color:var(--navy)
+}
+
+.brand-mark{
+  width:42px;height:42px;border-radius:15px;background:var(--navy);
+  display:grid;place-items:center;color:white;font-size:22px;
+  box-shadow:0 7px 16px #202b5033
+}
+
+.top-actions{display:flex;gap:10px;align-items:center}
+
+.pill{
+  background:#fff;padding:10px 15px;border-radius:99px;
+  font-weight:800;box-shadow:0 5px 15px #29345410
+}
+
+.gem{color:#bd8a25}
+
+.layout{display:grid;grid-template-columns:220px 1fr;gap:20px}
+
+.sidebar,.panel{
+  background:#ffffffd9;border:1px solid #ffffffb8;
+  border-radius:25px;box-shadow:var(--shadow)
+}
+
+.sidebar{padding:18px;height:max-content;position:sticky;top:20px}
+
+.nav-label{
+  font-size:.7rem;font-weight:900;color:#9aa1b7;
+  letter-spacing:1.5px;margin:8px 10px 12px
+}
+
+.nav{display:flex;flex-direction:column;gap:7px}
+
+.nav button{
+  padding:12px 13px;border-radius:14px;background:transparent;
+  text-align:left;color:#69728f;font-weight:800;
+  display:flex;gap:12px;align-items:center
+}
+
+.nav button.active,.nav button:hover{
+  background:var(--lav);color:#5b4c9c
+}
+
+.nav-icon{width:22px;text-align:center;font-size:1.1rem}
+
+.sidebar-note{
+  margin-top:22px;background:var(--blue);border-radius:17px;
+  padding:14px;font-size:.8rem;line-height:1.45;color:#526a8b
+}
+
+main{min-width:0}
+
+.screen{display:none;animation:appear .25s ease}
+.screen.active{display:block}
+
+@keyframes appear{
+  from{opacity:0;transform:translateY(6px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.hero{
+  background:
+    radial-gradient(circle at 80% 20%,#6578ad 0 7%,transparent 7.5%),
+    radial-gradient(circle at 92% 75%,#6578ad 0 4%,transparent 4.5%),
+    linear-gradient(125deg,#202b50,#394a7b);
+  color:white;border-radius:26px;padding:26px 28px;
+  display:grid;grid-template-columns:1.1fr .9fr;
+  align-items:center;min-height:270px;overflow:hidden;
+  position:relative;box-shadow:var(--shadow)
+}
+
+.hero:before,.hero:after{
+  content:"✦";position:absolute;color:#ffffff80;font-size:25px
+}
+.hero:before{right:38%;top:25px}
+.hero:after{right:10%;top:45%}
+
+.eyebrow{font-size:.72rem;letter-spacing:2px;font-weight:900;color:#c8d7ff}
+
+.hero h1{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.05;margin:12px 0 10px}
+
+.hero p{color:#dbe4ff;max-width:390px;line-height:1.55;margin:0 0 18px}
+
+.primary{
+  background:var(--gold);color:#55401b;padding:11px 17px;
+  border-radius:13px;font-weight:900;box-shadow:0 5px 0 #d6a84f
+}
+
+.primary:active{transform:translateY(2px);box-shadow:0 3px 0 #d6a84f}
+
+.mascot-wrap{display:grid;place-items:center;position:relative;z-index:1}
+
+.mascot{
+  width:170px;height:170px;border-radius:48px;
+  background:linear-gradient(145deg,#f9fdff,#b9dcf5);
+  border:7px solid #ffffffa8;box-shadow:0 15px 35px #101b3e70;
+  position:relative;transform:rotate(-4deg);
+  animation:float 3s ease-in-out infinite
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0) rotate(-4deg)}
+  50%{transform:translateY(-9px) rotate(2deg)}
+}
+
+.antenna{
+  position:absolute;width:7px;height:27px;background:#a9d9f4;
+  top:-27px;left:78px;border-radius:8px
+}
+
+.antenna:after{
+  content:"";position:absolute;width:16px;height:16px;
+  background:#ffcf70;border-radius:50%;top:-8px;left:-4px;
+  box-shadow:0 0 16px #ffcf70
+}
+
+.ear{
+  position:absolute;width:19px;height:42px;
+  background:#90c7ed;top:55px;border-radius:10px
+}
+.ear.left{left:-17px}
+.ear.right{right:-17px}
+
+.face{
+  position:absolute;inset:30px 20px 25px;background:#d9efff;
+  border-radius:38px;display:flex;justify-content:center;
+  align-items:center;gap:24px
+}
+
+.eye{
+  width:17px;height:23px;background:#34466e;
+  border-radius:50%;position:relative
+}
+
+.eye:after{
+  content:"";position:absolute;width:6px;height:6px;
+  background:white;border-radius:50%;top:4px;left:4px
+}
+
+.cheek{
+  position:absolute;width:18px;height:9px;
+  background:#f6a9bd;border-radius:50%;top:78px;opacity:.8
+}
+.cheek.left{left:18px}
+.cheek.right{right:18px}
+
+.mouth{
+  position:absolute;width:20px;height:10px;
+  border-bottom:3px solid #526b94;border-radius:50%;top:91px
+}
+
+.body-dot{
+  position:absolute;width:24px;height:24px;background:#fff;
+  border-radius:50%;bottom:9px;left:66px;
+  box-shadow:inset 0 0 0 5px #b9dff8
+}
+
+.speech{
+  position:absolute;right:-35px;top:5px;background:#fff;
+  color:#445273;padding:9px 12px;border-radius:15px 15px 15px 3px;
+  font-size:.76rem;font-weight:900;
+  box-shadow:0 5px 18px #111a3c30;white-space:nowrap
+}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:17px 0}
+
+.stat{background:white;border-radius:19px;padding:16px;box-shadow:0 8px 20px #2934540b}
+
+.stat .ico{font-size:1.25rem}
+.stat strong{display:block;font-size:1.35rem;margin:6px 0 2px}
+.stat small{color:var(--muted);font-weight:700}
+
+.section-head{
+  display:flex;justify-content:space-between;align-items:center;
+  margin:24px 2px 12px;gap:10px
+}
+
+.section-head h2{margin:0;font-size:1.12rem}
+
+.text-btn{background:transparent;color:#7060ad;font-weight:900}
+
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+
+.feature{
+  background:white;border-radius:19px;padding:17px;
+  display:flex;gap:13px;align-items:center;
+  box-shadow:0 8px 20px #2934540b
+}
+
+.feature-icon{
+  width:47px;height:47px;border-radius:15px;
+  display:grid;place-items:center;font-size:1.35rem;flex:none
+}
+
+.feature h3{margin:0 0 4px;font-size:.95rem}
+.feature p{margin:0;color:var(--muted);font-size:.78rem;line-height:1.4}
+
+.panel{padding:23px}
+
+.page-title{margin:0 0 5px;font-size:1.7rem}
+.sub{margin:0 0 20px;color:var(--muted);line-height:1.5}
+
+.searchbar{display:flex;gap:9px;margin:18px 0}
+
+.searchbar input{
+  flex:1;min-width:0;padding:13px 15px;
+  border:1px solid #e3e6f1;border-radius:13px;
+  outline:none;background:#fbfcff
+}
+
+.searchbar input:focus{border-color:#a89cde;box-shadow:0 0 0 3px #eeeaff}
+
+.secondary{
+  background:var(--lav);color:#5c5193;
+  padding:12px 16px;border-radius:13px;font-weight:900
+}
+
+.book-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+
+.book{
+  background:#fafbff;border:1px solid #edf0f8;border-radius:17px;
+  padding:15px;display:flex;gap:13px;align-items:center
+}
+
+.cover{
+  width:65px;height:88px;border-radius:9px;display:grid;
+  place-items:center;text-align:center;color:#fff;font-weight:900;
+  font-size:.72rem;padding:7px;flex:none;
+  box-shadow:inset -5px 0 0 #00000012
+}
+
+.book h3{font-size:.9rem;margin:0 0 4px}
+.book p{font-size:.75rem;color:var(--muted);margin:0 0 9px}
+
+.avail{font-size:.7rem;color:#32835b;font-weight:900}
+
+.small-btn{
+  background:#e8f2ff;color:#42648f;border-radius:9px;
+  padding:7px 10px;font-size:.72rem;font-weight:900;margin-top:8px
+}
+
+.progress-card{
+  background:linear-gradient(120deg,#f0eaff,#e8f5ff);
+  border-radius:20px;padding:20px;margin:16px 0
+}
+
+.progress-row{
+  display:flex;justify-content:space-between;
+  gap:10px;font-weight:900;font-size:.85rem
+}
+
+.track{height:13px;background:#ffffffb8;border-radius:99px;overflow:hidden;margin:12px 0 7px}
+
+.fill{
+  height:100%;width:42%;
+  background:linear-gradient(90deg,#8d7bd4,#73bce9);
+  border-radius:99px;transition:width .4s
+}
+
+.milestones{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+
+.milestone{background:#fafbff;border-radius:15px;padding:14px;text-align:center}
+.milestone b{display:block;font-size:1.35rem}
+.milestone small{color:var(--muted);font-weight:700}
+
+.shop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+
+.item{
+  background:#fafbff;border:1px solid #edf0f8;
+  border-radius:17px;padding:15px;text-align:center
+}
+
+.item-art{font-size:2.5rem;background:#f0eaff;border-radius:15px;padding:15px;margin-bottom:10px}
+
+.item h3{font-size:.88rem;margin:0 0 5px}
+.item p{font-size:.75rem;color:var(--muted);margin:0 0 10px}
+
+.buy{
+  background:#fff0ce;color:#88611b;padding:8px 12px;
+  border-radius:10px;font-size:.75rem;font-weight:900
+}
+
+.friend-box{
+  background:linear-gradient(120deg,#e6f5ff,#f1eaff);
+  border-radius:18px;padding:18px;display:flex;gap:15px;align-items:center
+}
+
+.friend-robot{font-size:2.4rem}
+.friend-box p{margin:4px 0 0;color:#6f7895;font-size:.83rem;line-height:1.45}
+
+.notice{
+  background:#fff8e7;border:1px solid #f6e6bd;
+  border-radius:13px;padding:12px 14px;color:#80652d;
+  font-size:.78rem;line-height:1.45;margin-top:15px
+}
+
+.toast{
+  position:fixed;bottom:22px;left:50%;
+  transform:translate(-50%,20px);opacity:0;
+  background:#202b50;color:white;padding:12px 18px;
+  border-radius:99px;font-weight:800;font-size:.85rem;
+  box-shadow:var(--shadow);transition:.25s;
+  pointer-events:none;z-index:10
+}
+
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+footer{text-align:center;color:#9aa1b7;font-size:.72rem;padding:20px}
+
+
+/* =====================================
+   COSMOS VIRTUAL HOME - NEW CSS
+===================================== */
+
+.room-world{
+  position:relative;
+  min-height:440px;
+  border-radius:24px;
+  overflow:hidden;
+  background:linear-gradient(
+    180deg,
+    #27365f 0%,
+    #485b88 55%,
+    #d8c9ed 55%,
+    #f3d9e4 100%
+  );
+  padding:24px;
+  color:white;
+  box-shadow:inset 0 -12px 0 #d7c2d6;
+}
+
+.room-world:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at 15% 18%,#fff 0 2px,transparent 3px),
+    radial-gradient(circle at 78% 12%,#fff 0 2px,transparent 3px),
+    radial-gradient(circle at 88% 35%,#fff 0 2px,transparent 3px),
+    radial-gradient(circle at 38% 28%,#fff 0 1px,transparent 2px);
+  opacity:.8;
+  pointer-events:none;
+}
+
+.room-window{
+  position:absolute;
+  right:8%;
+  top:42px;
+  width:150px;
+  height:155px;
+  border:8px solid #f5e8ff;
+  border-radius:70px 70px 16px 16px;
+  background:linear-gradient(#a6d6f5,#e4dafa);
+  box-shadow:inset 0 0 0 3px #fff8;
+}
+
+.room-window:after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  top:55%;
+  height:5px;
+  background:#f5e8ff;
+}
+
+.room-moon{
+  position:absolute;
+  right:17%;
+  top:70px;
+  font-size:2.3rem;
+  filter:drop-shadow(0 0 12px #fff4b8);
+}
+
+.room-shelf{
+  position:absolute;
+  left:7%;
+  top:155px;
+  width:145px;
+  height:12px;
+  background:#c28e78;
+  border-radius:5px;
+  box-shadow:0 9px 0 #8d6471;
+}
+
+.room-shelf:before{
+  content:"📚 🪴";
+  position:absolute;
+  left:12px;
+  top:-39px;
+  font-size:1.8rem;
+}
+
+.room-rug{
+  position:absolute;
+  left:50%;
+  bottom:25px;
+  transform:translateX(-50%);
+  width:280px;
+  height:75px;
+  border-radius:50%;
+  background:#b9a5d8;
+  opacity:.9;
+}
+
+.room-character{
+  position:absolute;
+  left:50%;
+  bottom:77px;
+  transform:translateX(-50%);
+  z-index:2;
+}
+
+.room-character .mascot{
+  width:150px;
+  height:150px;
+  border-radius:42px;
+}
+
+.room-character .antenna{left:68px}
+.room-character .face{inset:26px 18px 22px;gap:20px}
+.room-character .eye{width:15px;height:20px}
+.room-character .cheek{top:69px}
+.room-character .mouth{top:81px}
+.room-character .body-dot{left:55px}
+
+.room-character .mascot-accessory{
+  position:absolute;
+  top:-23px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:2.2rem;
+  z-index:5;
+  pointer-events:none;
+}
+
+.room-character .mascot-accessory.hat{top:-42px;font-size:2.5rem}
+
+.room-character .wings{
+  position:absolute;
+  top:47px;
+  left:-35px;
+  right:-35px;
+  text-align:center;
+  font-size:2.7rem;
+  opacity:0;
+  z-index:-1;
+  pointer-events:none;
+}
+
+.room-character .aura{
+  position:absolute;
+  inset:-15px;
+  border:4px solid transparent;
+  border-radius:58px;
+  z-index:-1;
+  pointer-events:none;
+}
+
+.room-character .aura.on{
+  border-color:#ffcf70;
+  box-shadow:0 0 22px 8px #ffcf7066;
+}
+
+.room-floor-items{
+  position:absolute;
+  bottom:38px;
+  left:8%;
+  right:8%;
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  font-size:2.1rem;
+  z-index:1;
+}
+
+.room-label{
+  position:relative;
+  z-index:3;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:start;
+}
+
+.room-label h2{margin:0 0 5px;font-size:1.4rem}
+.room-label p{margin:0;color:#e2e8ff;font-size:.8rem}
+
+.room-inventory{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-top:16px;
+}
+
+.inventory-item{
+  background:#fafbff;
+  border:1px solid #edf0f8;
+  border-radius:15px;
+  padding:12px;
+  text-align:center;
+}
+
+.inventory-emoji{font-size:1.8rem}
+
+.inventory-item b{
+  display:block;
+  font-size:.78rem;
+  margin:5px 0;
+}
+
+.inventory-item button{
+  background:#eeeaff;
+  color:#5c5193;
+  padding:7px 10px;
+  border-radius:9px;
+  font-size:.72rem;
+  font-weight:900;
+}
+
+.inventory-item button.equipped{
+  background:#dff6e9;
+  color:#32835b;
+}
+
+.empty-inventory{
+  grid-column:1/-1;
+  background:#f7f8fc;
+  border-radius:14px;
+  padding:18px;
+  text-align:center;
+  color:#78819d;
+  font-size:.85rem;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media(max-width:760px){
+  .app{padding:14px}
+  .layout{grid-template-columns:1fr}
+  .sidebar{position:static;padding:10px}
+  .nav{flex-direction:row;overflow:auto}
+  .nav button{white-space:nowrap;padding:10px}
+  .nav-label,.sidebar-note{display:none}
+  .hero{grid-template-columns:1fr .8fr;padding:21px;min-height:235px}
+  .mascot{width:125px;height:125px;border-radius:38px}
+  .face{inset:23px 15px 20px;gap:18px}
+  .eye{width:14px;height:19px}
+  .cheek{top:62px}
+  .mouth{top:73px}
+  .antenna{left:57px}
+  .body-dot{left:48px}
+  .speech{right:-25px;font-size:.65rem}
+  .cards,.book-list{grid-template-columns:1fr}
+  .shop-grid{grid-template-columns:repeat(2,1fr)}
+  .room-world{min-height:400px}
+  .room-window{width:115px;height:125px}
+  .room-character .mascot{width:125px;height:125px}
+  .room-character .antenna{left:57px}
+  .room-character .face{inset:23px 15px 20px}
+  .room-character .body-dot{left:48px}
+  .room-character .cheek{top:62px}
+  .room-character .mouth{top:73px}
+  .room-inventory{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:430px){
+  .topbar{align-items:flex-start}
+  .pill{padding:8px 10px;font-size:.8rem}
+  .hero{grid-template-columns:1fr}
+  .mascot-wrap{display:none}
+  .stats{gap:8px}
+  .stat{padding:12px}
+  .stat strong{font-size:1.1rem}
+  .stat small{font-size:.65rem}
+  .milestones{gap:6px}
+  .milestone{padding:10px 5px}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">✦</div>
+    <span>COSMOS</span>
+  </div>
+
+  <div class="top-actions">
+    <div class="pill">
+      <span class="gem">◆</span>
+      <span id="diamondCount">120</span>
+    </div>
+    <div class="pill">☄️ <span id="levelLabel">Lv. 1</span></div>
+  </div>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+
+  <div class="nav-label">YOUR SPACE</div>
+
+  <nav class="nav">
+    <button class="active" data-screen="home"><span class="nav-icon">⌂</span>Home</button>
+    <button data-screen="discover"><span class="nav-icon">⌕</span>Discover</button>
+    <button data-screen="growth"><span class="nav-icon">✧</span>My COSMOS</button>
+    <button data-screen="cosmosHome"><span class="nav-icon">🏡</span>COSMOS's Home</button>
+    <button data-screen="shop"><span class="nav-icon">◇</span>Diamond Shop</button>
+    <button data-screen="friends"><span class="nav-icon">♡</span>Friends</button>
+  </nav>
+
+  <div class="sidebar-note">
+    <b>Little reminder ✨</b><br>
+    Every book is a new universe waiting to be explored.
+  </div>
+
+</aside>
+
+<main>
+
+<!-- HOME SCREEN -->
+
+<section class="screen active" id="home">
+
+  <div class="hero">
+
+    <div>
+      <div class="eyebrow">YOUR LIBRARY ADVENTURE STARTS HERE</div>
+      <h1>Hey, Explorer!</h1>
+      <p>Your little companion is ready to discover something wonderful with you today.</p>
+      <button class="primary" onclick="checkIn()">✦ Daily check-in</button>
+    </div>
+
+    <div class="mascot-wrap">
+
+      <div class="mascot" aria-label="COSMOS robot mascot">
+        <div class="antenna"></div>
+        <div class="ear left"></div>
+        <div class="ear right"></div>
+        <div class="face">
+          <div class="eye"></div>
+          <div class="eye"></div>
+          <div class="cheek left"></div>
+          <div class="cheek right"></div>
+          <div class="mouth"></div>
+        </div>
+        <div class="body-dot"></div>
+      </div>
+
+      <div class="speech" id="speech">You came back! ✨</div>
+
+    </div>
+
+  </div>
+
+  <div class="stats">
+
+    <div class="stat">
+      <span class="ico">⚡</span>
+      <strong id="xpStat">420</strong>
+      <small>Total experience XP</small>
+    </div>
+
+    <div class="stat">
+      <span class="ico">📚</span>
+      <strong>8</strong>
+      <small>Books explored</small>
+    </div>
+
+    <div class="stat">
+      <span class="ico">🔥</span>
+      <strong id="streakStat">3 days</strong>
+      <small>Reading streak</small>
+    </div>
+
+  </div>
+
+  <div class="section-head">
+    <h2>Your next little adventure</h2>
+    <button class="text-btn" onclick="showScreen('discover')">Find a book →</button>
+  </div>
+
+  <div class="cards">
+
+    <div class="feature">
+      <div class="feature-icon" style="background:#e5f2ff">🔎</div>
+      <div>
+        <h3>Discover a new story</h3>
+        <p>Search the sample catalogue and find your next read.</p>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon" style="background:#fff0d4">💎</div>
+      <div>
+        <h3>Grow your collection</h3>
+        <p>Earn diamonds and personalise your companion.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section-head"><h2>A thought from COSMOS</h2></div>
+
+  <div class="feature">
+    <div class="feature-icon" style="background:#f0eaff">💭</div>
+    <div>
+      <h3 id="thoughtTitle">A tiny suggestion!</h3>
+      <p id="thoughtText">Try exploring a book outside your usual genre today. You might discover a new favourite.</p>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- DISCOVER SCREEN -->
+
+<section class="screen" id="discover">
+
+  <div class="panel">
+
+    <h1 class="page-title">Book Discovery 🔭</h1>
+    <p class="sub">Search the sample library catalogue by title, author or genre.</p>
+
+    <div class="searchbar">
+      <input id="bookSearch" placeholder="Try “adventure”, “Little Prince”..." oninput="renderBooks()">
+      <button class="secondary" onclick="renderBooks()">Search</button>
+    </div>
+
+    <div class="book-list" id="bookList"></div>
+
+    <div class="notice">
+      Prototype note: these are sample titles for demonstration. A live version would connect to PPAK's catalogue to show real holdings and availability.
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- MY COSMOS SCREEN -->
+
+<section class="screen" id="growth">
+
+  <div class="panel">
+
+    <h1 class="page-title">My COSMOS ✨</h1>
+    <p class="sub">Every library activity helps your companion grow. Keep exploring at your own pace!</p>
+
+    <div class="progress-card">
+
+      <div style="display:flex;align-items:center;gap:15px">
+        <div style="font-size:3.2rem">🤖</div>
+        <div>
+          <b id="growthName">PIP — Curious Explorer</b>
+          <div style="color:#77749a;font-size:.8rem;margin-top:4px">Stage 1 · Baby Bot</div>
+        </div>
+      </div>
+
+      <div class="progress-row">
+        <span>Growth progress</span>
+        <span id="xpLabel">420 / 600 XP</span>
+      </div>
+
+      <div class="track">
+        <div class="fill" id="xpFill"></div>
+      </div>
+
+      <small style="color:#77749a">Earn XP through reading and participating in library activities.</small>
+
+    </div>
+
+    <div class="milestones">
+
+      <div class="milestone">
+        <b id="growthBooks">8</b>
+        <small>Books explored</small>
+      </div>
+
+      <div class="milestone">
+        <b id="growthCheckins">3</b>
+        <small>Check-ins</small>
+      </div>
+
+      <div class="milestone">
+        <b id="growthLevel">1</b>
+        <small>Current level</small>
+      </div>
+
+    </div>
+
+    <div class="section-head"><h2>Try a demo activity</h2></div>
+
+    <div class="cards">
+
+      <div class="feature">
+        <div class="feature-icon" style="background:#e5f2ff">📖</div>
+        <div>
+          <h3>Finish a reading session</h3>
+          <p>Demo reward: +50 XP and 10 diamonds.</p>
+          <button class="small-btn" onclick="completeActivity()">Complete activity</button>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon" style="background:#e2f6eb">🏛️</div>
+        <div>
+          <h3>Visit the library</h3>
+          <p>Demo reward: +30 XP and 5 diamonds.</p>
+          <button class="small-btn" onclick="visitLibrary()">Log a visit</button>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- COSMOS VIRTUAL HOME SCREEN -->
+
+<section class="screen" id="cosmosHome">
+
+  <div class="panel">
+
+    <h1 class="page-title">COSMOS's Home 🏡</h1>
+
+    <p class="sub">
+      Welcome to your companion's little corner of the universe.
+      See your purchased accessories come to life!
+    </p>
+
+    <div class="room-world">
+
+      <div class="room-label">
+        <div>
+          <h2>PIP's Space</h2>
+          <p>A cosy little home among the stars.</p>
+        </div>
+
+        <span style="background:#ffffff26;padding:8px 11px;border-radius:99px;font-size:.75rem;font-weight:900">
+          ✨ My room
+        </span>
+      </div>
+
+      <div class="room-window"></div>
+      <div class="room-moon">🌙</div>
+      <div class="room-shelf"></div>
+      <div class="room-rug"></div>
+
+      <div class="room-character">
+
+        <div class="mascot">
+
+          <div class="antenna"></div>
+          <div class="ear left"></div>
+          <div class="ear right"></div>
+
+          <div class="wings" id="roomMascotWings">🪽</div>
+          <div class="aura" id="roomMascotAura"></div>
+
+          <div class="face">
+            <div class="eye"></div>
+            <div class="eye"></div>
+            <div class="cheek left"></div>
+            <div class="cheek right"></div>
+            <div class="mouth"></div>
+          </div>
+
+          <div class="body-dot"></div>
+
+          <div class="mascot-accessory" id="roomMascotAccessory"></div>
+
+        </div>
+
+      </div>
+
+      <div class="room-floor-items">
+        <span>🪴</span>
+        <span id="roomPlush"></span>
+        <span id="roomLamp"></span>
+      </div>
+
+    </div>
+
+    <div class="section-head">
+      <h2>My accessory collection</h2>
+      <button class="text-btn" onclick="showScreen('shop')">Visit shop →</button>
+    </div>
+
+    <p class="sub">
+      Purchase items from the Diamond Shop.
+      Then equip or remove them here to customise PIP and the room.
+    </p>
+
+    <div class="room-inventory" id="roomInventory">
+
+      <div class="empty-inventory">
+        Your collection is waiting for its first treasure!
+        Visit the Diamond Shop to get started. 💎
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- DIAMOND SHOP SCREEN -->
+
+<section class="screen" id="shop">
+
+  <div class="panel">
+
+    <h1 class="page-title">Diamond Shop 💎</h1>
+    <p class="sub">A little personal touch for your COSMOS companion.</p>
+
+    <div class="section-head">
+      <h2>Available accessories</h2>
+      <span class="pill">
+        <span class="gem">◆</span>
+        <span id="shopDiamonds">120</span>
+      </span>
+    </div>
+
+    <div class="shop-grid">
+
+      <div class="item">
+        <div class="item-art">🎀</div>
+        <h3>Starlight Bow</h3>
+        <p>Sweet and sparkly</p>
+        <button class="buy" onclick="buyItem('Starlight Bow',30)">◆ 30</button>
+      </div>
+
+      <div class="item">
+        <div class="item-art">🪐</div>
+        <h3>Orbit Hat</h3>
+        <p>Little space explorer</p>
+        <button class="buy" onclick="buyItem('Orbit Hat',45)">◆ 45</button>
+      </div>
+
+      <div class="item">
+        <div class="item-art">🪽</div>
+        <h3>Cloud Wings</h3>
+        <p>Float among stars</p>
+        <button class="buy" onclick="buyItem('Cloud Wings',60)">◆ 60</button>
+      </div>
+
+      <div class="item">
+        <div class="item-art">🌙</div>
+        <h3>Moon Lamp</h3>
+        <p>For a cosy room</p>
+        <button class="buy" onclick="buyItem('Moon Lamp',25)">◆ 25</button>
+      </div>
+
+      <div class="item">
+        <div class="item-art">🧸</div>
+        <h3>Plush Buddy</h3>
+        <p>A tiny friend</p>
+        <button class="buy" onclick="buyItem('Plush Buddy',35)">◆ 35</button>
+      </div>
+
+      <div class="item">
+        <div class="item-art">🌈</div>
+        <h3>Rainbow Glow</h3>
+        <p>A colourful aura</p>
+        <button class="buy" onclick="buyItem('Rainbow Glow',50)">◆ 50</button>
+      </div>
+
+    </div>
+
+    <div class="notice">
+      Demo shop only: purchases update your prototype's diamond balance for this session. No real payments are involved.
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- FRIENDS SCREEN -->
+
+<section class="screen" id="friends">
+
+  <div class="panel">
+
+    <h1 class="page-title">Grow Together ♡</h1>
+    <p class="sub">Pair up with a friend and encourage each other to explore books and library activities.</p>
+
+    <div class="friend-box">
+      <div class="friend-robot">🤖 💫 🤖</div>
+      <div>
+        <b>Shared COSMOS adventure</b>
+        <p>In the full concept, two library members could link accounts (with consent) and work towards shared reading milestones.</p>
+      </div>
+    </div>
+
+    <div class="section-head"><h2>Demo pairing</h2></div>
+
+    <div class="searchbar">
+      <input id="friendCode" placeholder="Enter a demo friend code">
+      <button class="secondary" onclick="pairFriend()">Pair</button>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon" style="background:#f0eaff">🪄</div>
+      <div>
+        <h3 id="pairStatus">No friend paired yet</h3>
+        <p id="pairDescription">Try the sample code COSMOS-01 to preview the paired state.</p>
+      </div>
+    </div>
+
+    <div class="notice">
+      A real service should use secure account linking, age-appropriate privacy settings and clear controls to accept or end a pairing.
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+</div>
+
+<footer>
+COSMOS · Collaborative Online System for Modern Outreach and Services<br>
+Student concept prototype — not an official PPAK application.
+</footer>
+
+</div>
+
+<div class="toast" id="toast">Nice work!</div>
+
+
+<script>
+
+// =====================================
+// SAMPLE BOOK COLLECTION
+// =====================================
+
+const books=[
+
+ {title:"The Little Prince",author:"Antoine de Saint-Exupéry",genre:"Adventure · Fantasy",cover:"#526b9c",label:"THE LITTLE PRINCE"},
+
+ {title:"Matilda",author:"Roald Dahl",genre:"Children · Fantasy",cover:"#d77f86",label:"MATILDA"},
+
+ {title:"The Hobbit",author:"J.R.R. Tolkien",genre:"Adventure · Fantasy",cover:"#638a72",label:"THE HOBBIT"},
+
+ {title:"A Wrinkle in Time",author:"Madeleine L'Engle",genre:"Science fiction",cover:"#7666a8",label:"A WRINKLE IN TIME"},
+
+ {title:"Wonder",author:"R.J. Palacio",genre:"Fiction · Friendship",cover:"#d5a34d",label:"WONDER"},
+
+ {title:"The Wild Robot",author:"Peter Brown",genre:"Adventure · Science fiction",cover:"#5f9a9b",label:"THE WILD ROBOT"}
+
+];
+
+
+// =====================================
+// USER PROGRESS
+// =====================================
+
+let diamonds=120;
+let xp=420;
+let checkins=3;
+let level=1;
+let paired=false;
+
+
+// =====================================
+// ACCESSORY COLLECTION
+// =====================================
+
+// Stores all purchased accessories
+const ownedItems = new Set();
+
+// Stores which accessories are currently equipped
+const equippedItems = {};
+
+
+// =====================================
+// SCREEN NAVIGATION
+// =====================================
+
+function showScreen(name){
+
+ document.querySelectorAll(".screen").forEach(s=>
+   s.classList.toggle("active",s.id===name)
+ );
+
+ document.querySelectorAll(".nav button").forEach(b=>
+   b.classList.toggle("active",b.dataset.screen===name)
+ );
+
+ if(name==="discover")renderBooks();
+
+ if(name==="growth")updateGrowth();
+
+ if(name==="cosmosHome")renderCosmosHome();
+
+ window.scrollTo({top:0,behavior:"smooth"});
+
+}
+
+document.querySelectorAll(".nav button").forEach(b=>
+ b.addEventListener("click",()=>showScreen(b.dataset.screen))
+);
+
+
+// =====================================
+// TOAST MESSAGE
+// =====================================
+
+function toast(message){
+
+ const t=document.getElementById("toast");
+
+ t.textContent=message;
+ t.classList.add("show");
+
+ setTimeout(()=>t.classList.remove("show"),2200);
+
+}
+
+
+// =====================================
+// UPDATE DIAMONDS AND EXPERIENCE
+// =====================================
+
+function updateStats(){
+
+ document.getElementById("diamondCount").textContent=diamonds;
+
+ document.getElementById("shopDiamonds").textContent=diamonds;
+
+ document.getElementById("xpStat").textContent=xp;
+
+ document.getElementById("levelLabel").textContent="Lv. "+level;
+
+ document.getElementById("growthLevel").textContent=level;
+
+}
+
+function addXP(amount){
+
+ xp+=amount;
+
+ level=Math.floor(xp/600)+1;
+
+ updateStats();
+ updateGrowth();
+
+}
+
+
+// =====================================
+// DAILY CHECK-IN
+// =====================================
+
+function checkIn(){
+
+ checkins++;
+ diamonds+=5;
+
+ addXP(20);
+
+ document.getElementById("streakStat").textContent=checkins+" days";
+
+ document.getElementById("growthCheckins").textContent=checkins;
+
+ document.getElementById("speech").textContent="You came back! ♡";
+
+ toast("+20 XP and 5 diamonds!");
+
+}
+
+
+// =====================================
+// DEMO ACTIVITIES
+// =====================================
+
+function completeActivity(){
+
+ diamonds+=10;
+
+ addXP(50);
+
+ toast("Reading session complete! +50 XP");
+
+}
+
+function visitLibrary(){
+
+ diamonds+=5;
+
+ addXP(30);
+
+ toast("Library visit logged! +30 XP");
+
+}
+
+
+// =====================================
+// GROWTH PROGRESS
+// =====================================
+
+function updateGrowth(){
+
+ const progress=xp%600;
+
+ document.getElementById("xpLabel").textContent=progress+" / 600 XP";
+
+ document.getElementById("xpFill").style.width=(progress/600*100)+"%";
+
+ document.getElementById("growthBooks").textContent=8;
+
+ document.getElementById("growthCheckins").textContent=checkins;
+
+ document.getElementById("growthLevel").textContent=level;
+
+ document.getElementById("growthName").textContent=
+   level>=3?"PIP — Star Guardian":
+   level>=2?"PIP — Brave Explorer":
+   "PIP — Curious Explorer";
+
+}
+
+
+// =====================================
+// BOOK DISCOVERY
+// =====================================
+
+function renderBooks(){
+
+ const q=document.getElementById("bookSearch").value.toLowerCase();
+
+ const found=books.filter(b=>
+   (b.title+" "+b.author+" "+b.genre).toLowerCase().includes(q)
+ );
+
+ const list=document.getElementById("bookList");
+
+ list.innerHTML=found.length
+ ?found.map((b,i)=>`
+   <article class="book">
+     <div class="cover" style="background:${b.cover}">${b.label}</div>
+     <div>
+       <h3>${b.title}</h3>
+       <p>${b.author}<br>${b.genre}</p>
+       <div class="avail">● Sample record</div>
+       <button class="small-btn" onclick="bookDetails('${b.title.replace(/'/g,"\\'")}')">View details</button>
+     </div>
+   </article>
+ `).join("")
+ :"<p>No sample titles found. Try another keyword.</p>";
+
+}
+
+function bookDetails(title){
+
+ toast("Opened sample record: "+title);
+
+}
+
+
+// =====================================
+// DIAMOND SHOP AND PURCHASES
+// =====================================
+
+function buyItem(name,cost){
+
+ // Check whether the item has already been purchased
+ if(ownedItems.has(name)){
+
+   toggleEquip(name);
+   return;
+
+ }
+
+ // Check whether the user has enough diamonds
+ if(diamonds<cost){
+
+   toast("Not enough diamonds yet!");
+   return;
+
+ }
+
+ // Deduct diamonds
+ diamonds-=cost;
+
+ // Add item to collection
+ ownedItems.add(name);
+
+ // Automatically equip the new item
+ equippedItems[name]=true;
+
+ // Only one head accessory can be equipped at a time
+ if(name==="Starlight Bow"){
+
+   equippedItems["Orbit Hat"]=false;
+
+ }
+
+ if(name==="Orbit Hat"){
+
+   equippedItems["Starlight Bow"]=false;
+
+ }
+
+ updateStats();
+
+ renderCosmosHome();
+
+ updateShopButtons();
+
+ toast(name+" purchased and equipped!");
+
+}
+
+
+// =====================================
+// EQUIP AND UNEQUIP ACCESSORIES
+// =====================================
+
+function toggleEquip(name){
+
+ if(!ownedItems.has(name))return;
+
+ const newState=!equippedItems[name];
+
+ // Only one head accessory at a time
+ if(name==="Starlight Bow" && newState){
+
+   equippedItems["Orbit Hat"]=false;
+
+ }
+
+ if(name==="Orbit Hat" && newState){
+
+   equippedItems["Starlight Bow"]=false;
+
+ }
+
+ equippedItems[name]=newState;
+
+ renderCosmosHome();
+
+ updateShopButtons();
+
+ toast(
+   name+(newState?" equipped!":" removed.")
+ );
+
+}
+
+
+// =====================================
+// DISPLAY ACCESSORIES ON PIP
+// =====================================
+
+function renderCosmosHome(){
+
+ // Head accessory
+ const headItem=
+   ["Starlight Bow","Orbit Hat"].find(name=>equippedItems[name]);
+
+ const head=document.getElementById("roomMascotAccessory");
+
+ head.textContent=headItem
+   ?(headItem==="Starlight Bow"?"🎀":"🪐")
+   :"";
+
+ head.className="mascot-accessory "+
+   (headItem==="Orbit Hat"?"hat":"");
+
+
+ // Wings
+ document.getElementById("roomMascotWings").style.opacity=
+   equippedItems["Cloud Wings"]?"1":"0";
+
+
+ // Rainbow aura
+ document.getElementById("roomMascotAura")
+   .classList.toggle("on",!!equippedItems["Rainbow Glow"]);
+
+
+ // Room decorations
+ document.getElementById("roomLamp").textContent=
+   equippedItems["Moon Lamp"]?"🌙":"";
+
+ document.getElementById("roomPlush").textContent=
+   equippedItems["Plush Buddy"]?"🧸":"";
+
+
+ // Accessory collection
+ const inventory=document.getElementById("roomInventory");
+
+ const names=Array.from(ownedItems);
+
+ if(names.length===0){
+
+   inventory.innerHTML=`
+     <div class="empty-inventory">
+       Your collection is waiting for its first treasure!
+       Visit the Diamond Shop to get started. 💎
+     </div>
+   `;
+
+   return;
+
+ }
+
+ inventory.innerHTML=names.map(name=>{
+
+   const emoji={
+     "Starlight Bow":"🎀",
+     "Orbit Hat":"🪐",
+     "Cloud Wings":"🪽",
+     "Moon Lamp":"🌙",
+     "Plush Buddy":"🧸",
+     "Rainbow Glow":"🌈"
+   }[name];
+
+   const isEquipped=!!equippedItems[name];
+
+   return `
+     <div class="inventory-item">
+
+       <div class="inventory-emoji">${emoji}</div>
+
+       <b>${name}</b>
+
+       <button
+         class="${isEquipped?"equipped":""}"
+         onclick="toggleEquip('${name}')">
+
+         ${isEquipped?"✓ Equipped":"Equip"}
+
+       </button>
+
+     </div>
+   `;
+
+ }).join("");
+
+}
+
+
+// =====================================
+// UPDATE SHOP BUTTONS
+// =====================================
+
+function updateShopButtons(){
+
+ document.querySelectorAll(".item").forEach(card=>{
+
+   const name=card.querySelector("h3").textContent;
+
+   const button=card.querySelector("button");
+
+   if(!button)return;
+
+   if(ownedItems.has(name)){
+
+     button.textContent=equippedItems[name]
+       ?"✓ Owned · Equipped"
+       :"Owned · Equip";
+
+     button.style.background="#dff6e9";
+     button.style.color="#32835b";
+
+   }else{
+
+     button.textContent="◆ "+
+       itemPrices[name];
+
+     button.style.background="#fff0ce";
+     button.style.color="#88611b";
+
+   }
+
+ });
+
+}
+
+
+// Prices used to restore the shop buttons
+const itemPrices={
+ "Starlight Bow":30,
+ "Orbit Hat":45,
+ "Cloud Wings":60,
+ "Moon Lamp":25,
+ "Plush Buddy":35,
+ "Rainbow Glow":50
+};
+
+
+// =====================================
+// FRIEND PAIRING
+// =====================================
+
+function pairFriend(){
+
+ const code=document.getElementById("friendCode").value.trim().toUpperCase();
+
+ if(code==="COSMOS-01"){
+
+   paired=true;
+
+   document.getElementById("pairStatus").textContent="Paired with StarReader ✨";
+
+   document.getElementById("pairDescription").textContent=
+     "Your demo companions are now growing together. Shared reading challenge unlocked!";
+
+   toast("Demo friend paired!");
+
+ }else{
+
+   toast("Try the sample code COSMOS-01");
+
+ }
+
+}
+
+
+// =====================================
+// INITIALISE WEBSITE
+// =====================================
+
+renderBooks();
+
+updateStats();
+
+updateGrowth();
+
+renderCosmosHome();
+
+</script>
+
+</body>
+</html>
